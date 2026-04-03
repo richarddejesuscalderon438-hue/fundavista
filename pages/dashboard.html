@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../css/styles.css">
+    <title>Dashboard - Fundavista</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar: Navegación Lateral -->
+        <aside class="sidebar">
+    <h2 id="nombre-inst-sidebar">FUNDAVISTA</h2> 
+<nav id="sidebar-nav">
+    <a href="dashboard.html" id="nav-dashboard">🏠 Inicio</a>
+    <a href="estudiantes.html" id="nav-estudiantes">👨‍🎓 Estudiantes</a>
+    <a href="cursos.html" id="nav-cursos">📚 Cursos</a> <!-- NUEVO -->
+    <a href="inscripciones.html" id="nav-inscripciones">📝 Inscripciones</a>
+    <a href="pagos.html" id="nav-pagos">💰 Pagos</a>
+    <a href="asistencia.html" id="nav-asistencia">✅ Asistencia</a>
+    <a href="historial-asistencia.html" id="nav-historial-asistencia">📅 Historial</a>
+    <a href="notas.html" id="nav-notas">📝 Notas</a>
+    <a href="morosos.html" id="nav-morosos">⚠️ Morosos</a>
+    <a href="reportes.html" id="nav-reportes">📊 Reportes</a>
+    <a href="usuarios.html" id="nav-usuarios">👥 Usuarios</a>
+    <a href="configuracion.html" id="nav-configuracion">⚙️ Configuración</a>
+    <br>
+    <button onclick="logout()" class="btn-logout">Cerrar Sesión</button>
+</nav>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <main class="content">
+    <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+        <div>
+            <h1 style="margin: 0;">Panel de Control</h1>
+            <p style="color: #64748b; margin: 5px 0 0;">Análisis del rendimiento académico y financiero</p>
+        </div>
+        <div style="background: white; padding: 10px 20px; border-radius: 12px; border: 1px solid var(--border);">
+            <strong id="fecha-actual" style="color: var(--accent);"></strong>
+        </div>
+    </header>
+    
+    <section class="stats-grid">
+        <!-- AGREGAR DEBAJO DE LAS TARJETAS -->
+<div class="card" style="margin-top: 30px; height: 350px;">
+    <h3 style="margin-bottom: 20px;">📊 Flujo de Ingresos y Actividad</h3>
+    <canvas id="graficaIngresos"></canvas>
+</div>
+        <div class="card" style="border-top: 4px solid #0ea5e9;">
+            <h3>Estudiantes Activos</h3>
+            <p id="total-est">0</p>
+        </div>
+        <div class="card" style="border-top: 4px solid #10b981;">
+            <h3>Ingresos del Mes</h3>
+            <p id="total-ingresos">$0</p>
+        </div>
+        <div class="card" style="border-top: 4px solid #f59e0b;">
+            <h3>Cursos Abiertos</h3>
+            <p id="total-inscripciones">0</p>
+        </div>
+        <div class="card" style="border-top: 4px solid #ef4444;">
+            <h3>Alertas Morosos</h3>
+            <p id="total-morosos">0</p>
+        </div>
+    </section>
+
+    <!-- Espacio para una gráfica futura o avisos -->
+    <div class="card" style="margin-top: 30px; background: linear-gradient(to right, #0f172a, #1e293b); color: white;">
+        <h2>Estado de la Institución: <span style="color: #10b981;">Estable</span></h2>
+        <p style="color: #94a3b8;">No se requieren acciones inmediatas. Todos los módulos operan con normalidad.</p>
+    </div>
+</main>
+    </div>
+
+    <!-- Carga de Base de Datos y Lógica -->
+    <script src="../js/db.js"></script>
+    <script src="../js/modules/dashboard.js"></script>
+    <script>
+        // Pequeño script para mostrar la fecha de hoy
+        document.getElementById('fecha-actual').innerText = new Date().toLocaleDateString();
+    </script>
+    <!-- AGREGAR ESTO EN TODOS LOS HTML DE PAGES/ -->
+<script src="../js/auth.js"></script>
+</body>
+</html>

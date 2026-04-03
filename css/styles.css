@@ -1,0 +1,98 @@
+/* Paleta de Colores Futurista */
+:root {
+    --side-bg: #0f172a;
+    --main-bg: #f8fafc;
+    --accent: #0ea5e9;
+    --text-dark: #1e293b;
+    --card-bg: #ffffff;
+    --border: #e2e8f0;
+}
+
+body {
+    margin: 0; font-family: 'Inter', sans-serif;
+    background-color: var(--main-bg); display: flex; color: var(--text-dark);
+}
+
+/* SIDEBAR MODERNA */
+.sidebar {
+    width: 260px; background: var(--side-bg); height: 100vh;
+    padding: 30px 20px; box-sizing: border-box; color: white;
+    position: fixed; transition: 0.3s;
+}
+
+.sidebar h2 {
+    font-size: 1.2rem; font-weight: 700; letter-spacing: 1px;
+    margin-bottom: 40px; border-left: 4px solid var(--accent); padding-left: 15px;
+}
+
+.sidebar nav a {
+    display: flex; align-items: center; color: #94a3b8;
+    text-decoration: none; padding: 12px 15px; margin-bottom: 8px;
+    border-radius: 12px; transition: 0.3s; font-size: 0.95rem;
+}
+
+.sidebar nav a:hover, .sidebar nav a.active {
+    background: rgba(255, 255, 255, 0.05); color: var(--accent);
+    transform: translateX(5px);
+}
+
+/* CONTENIDO PRINCIPAL */
+.content {
+    margin-left: 260px; padding: 40px; width: 100%; box-sizing: border-box;
+}
+
+h1 { font-weight: 700; letter-spacing: -1px; font-size: 2rem; margin-bottom: 30px; }
+
+/* TARJETAS DE ESTADÍSTICAS */
+.stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px;
+}
+
+.card {
+    background: var(--card-bg); padding: 25px; border-radius: 20px;
+    border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+
+.card h3 { margin: 0; font-size: 0.85rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; }
+.card p { margin: 10px 0 0; font-size: 2rem; font-weight: 700; color: var(--text-dark); }
+
+/* TABLAS PROFESIONALES */
+.tabla-profesional {
+    width: 100%; border-collapse: collapse; background: white;
+    border-radius: 16px; overflow: hidden; margin-top: 20px;
+}
+
+.tabla-profesional th {
+    background: #f1f5f9; padding: 15px; text-align: left;
+    font-size: 0.85rem; color: #475569; font-weight: 600;
+}
+
+.tabla-profesional td {
+    padding: 15px; border-bottom: 1px solid #f1f5f9; font-size: 0.95rem;
+}
+
+.tabla-profesional tr:hover { background: #f8fafc; }
+
+/* BOTONES */
+.btn-save {
+    background: var(--accent); color: white; padding: 12px 24px;
+    border-radius: 12px; border: none; font-weight: 600; cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-save:hover { opacity: 0.9; transform: scale(1.02); }
+
+.btn-logout {
+    margin-top: 20px; background: rgba(248, 113, 113, 0.1); color: #f87171;
+    border: none; width: 100%; padding: 12px; border-radius: 10px; cursor: pointer;
+}
+
+/* INPUTS INTERNOS */
+input, select {
+    padding: 12px; border: 1px solid var(--border); border-radius: 10px;
+    font-size: 1rem; transition: 0.3s;
+}
+input:focus { border-color: var(--accent); outline: none; }

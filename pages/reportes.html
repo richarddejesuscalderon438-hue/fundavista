@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../css/styles.css">
+    <title>Reportes - Fundavista</title>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+    <h2 id="nombre-inst-sidebar">FUNDAVISTA</h2> 
+<nav id="sidebar-nav">
+    <a href="dashboard.html" id="nav-dashboard">🏠 Inicio</a>
+    <a href="estudiantes.html" id="nav-estudiantes">👨‍🎓 Estudiantes</a>
+    <a href="cursos.html" id="nav-cursos">📚 Cursos</a> <!-- NUEVO -->
+    <a href="inscripciones.html" id="nav-inscripciones">📝 Inscripciones</a>
+    <a href="pagos.html" id="nav-pagos">💰 Pagos</a>
+    <a href="asistencia.html" id="nav-asistencia">✅ Asistencia</a>
+    <a href="historial-asistencia.html" id="nav-historial-asistencia">📅 Historial</a>
+    <a href="notas.html" id="nav-notas">📝 Notas</a>
+    <a href="morosos.html" id="nav-morosos">⚠️ Morosos</a>
+    <a href="reportes.html" id="nav-reportes">📊 Reportes</a>
+    <a href="usuarios.html" id="nav-usuarios">👥 Usuarios</a>
+    <a href="configuracion.html" id="nav-configuracion">⚙️ Configuración</a>
+    <br>
+    <button onclick="logout()" class="btn-logout">Cerrar Sesión</button>
+</nav>
+        </aside>
+
+        <!-- Contenido -->
+        <main class="content">
+            <header style="display: flex; justify-content: space-between; align-items: center;">
+                <h1>Reportes Generales</h1>
+                <button onclick="window.print()" class="btn-save" style="background:#2ecc71;">🖨️ Imprimir Reporte</button>
+            </header>
+
+            <!-- Resumen Financiero -->
+            <section class="card" style="margin-top: 20px;">
+                <h3>💰 Resumen de Ingresos por Concepto</h3>
+                <table class="tabla-profesional">
+                    <thead>
+                        <tr>
+                            <th>Concepto</th>
+                            <th>Total Recaudado ($)</th>
+                            <th>Cantidad de Pagos</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-reporte-financiero">
+                        <!-- Generado con JS -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Resumen de Estudiantes por Curso -->
+            <section class="card" style="margin-top: 20px;">
+                <h3>📚 Estudiantes por Curso</h3>
+                <table class="tabla-profesional">
+                    <thead>
+                        <tr>
+                            <th>Nombre del Curso</th>
+                            <th>Total de Estudiantes</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-reporte-cursos">
+                        <!-- Generado con JS -->
+                    </tbody>
+                </table>
+            </section>
+            <!-- AGREGAR ESTO AL FINAL DE reportes.html (dentro de <main>) -->
+<section class="card" style="margin-top: 20px; border-top: 5px solid #e67e22;">
+    <h3>📈 Seguimiento Académico (Promedios)</h3>
+    <p>Estudiantes resaltados en <span style="color:red; font-weight:bold;">Rojo</span> tienen promedio menor a 70.</p>
+    <table class="tabla-profesional">
+        <thead>
+            <tr>
+                <th>Estudiante</th>
+                <th>Evaluaciones Realizadas</th>
+                <th>Promedio General</th>
+                <th>Estatus</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody id="tabla-reporte-notas">
+            <!-- Se llena con JS -->
+        </tbody>
+    </table>
+</section>
+        </main>
+    </div>
+
+    <script src="../js/db.js"></script>
+    <script src="../js/modules/reportes.js"></script>
+    <script src="../js/auth.js"></script>
+</body>
+</html>

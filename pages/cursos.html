@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../css/styles.css">
+    <title>Gestión de Cursos - Fundavista</title>
+</head>
+<body>
+    <div class="container">
+        <!-- SIDEBAR COMPLETO CON IDs PARA SEGURIDAD -->
+        <aside class="sidebar">
+            <h2 id="nombre-inst-sidebar">FUNDAVISTA</h2>
+            <nav id="sidebar-nav">
+                <a href="dashboard.html" id="nav-dashboard">🏠 Inicio</a>
+                <a href="estudiantes.html" id="nav-estudiantes">👨‍🎓 Estudiantes</a>
+                <a href="cursos.html" id="nav-cursos" class="active">📚 Cursos</a>
+                <a href="inscripciones.html" id="nav-inscripciones">📝 Inscripciones</a>
+                <a href="pagos.html" id="nav-pagos">💰 Pagos</a>
+                <a href="asistencia.html" id="nav-asistencia">✅ Asistencia</a>
+                <a href="historial-asistencia.html" id="nav-historial-asistencia">📅 Historial</a>
+                <a href="notas.html" id="nav-notas">📝 Notas</a>
+                <a href="morosos.html" id="nav-morosos">⚠️ Morosos</a>
+                <a href="reportes.html" id="nav-reportes">📊 Reportes</a>
+                <a href="usuarios.html" id="nav-usuarios">👥 Usuarios</a>
+                <a href="configuracion.html" id="nav-configuracion">⚙️ Configuración</a>
+                <br>
+                <button onclick="logout()" class="btn-logout">Cerrar Sesión</button>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <h1>Gestión de Cursos y Horarios</h1>
+
+            <section class="card" style="padding: 20px; margin-bottom: 20px;">
+                <h3 style="text-align: center; color: #7f8c8d; font-size: 0.8rem; text-transform: uppercase;">Crear Nueva Sección</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <input type="text" id="nombre-materia" placeholder="Materia (Ej: Farmacia)" style="padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                    
+                    <select id="select-profe-asignar" style="padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                        <option value="">Cargando Profesores...</option>
+                    </select>
+
+                    <select id="dia-clase" style="padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                        <option value="Lunes">Lunes</option>
+                        <option value="Martes">Martes</option>
+                        <option value="Miércoles">Miércoles</option>
+                        <option value="Jueves">Jueves</option>
+                        <option value="Viernes">Viernes</option>
+                        <option value="Sábado">Sábado</option>
+                        <option value="Domingo">Domingo</option>
+                    </select>
+
+                    <input type="text" id="hora-clase" placeholder="Horario (Ej: 08:00 AM - 12:00 PM)" style="padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                    
+                    <button class="btn-save" onclick="guardarNuevoCurso()" style="grid-column: span 2; padding: 12px;">Crear Curso y Asignar Profesor</button>
+                </div>
+            </section>
+
+            <section class="card">
+                <table class="tabla-profesional">
+                    <thead>
+                        <tr>
+                            <th>Materia</th>
+                            <th>Profesor</th>
+                            <th>Horario</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-cursos-creados">
+                        <!-- Se llena con JS -->
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <!-- EL ORDEN DE LOS SCRIPTS ES FUNDAMENTAL -->
+    <script src="../js/db.js"></script>
+    <script src="../js/modules/cursos.js"></script>
+    <script src="../js/auth.js"></script>
+</body>
+</html>

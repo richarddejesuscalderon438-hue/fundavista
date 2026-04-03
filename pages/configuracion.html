@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../css/styles.css">
+    <title>Configuración - Fundavista</title>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2 id="nombre-inst-sidebar">FUNDAVISTA</h2> <!-- ID para cambiar el nombre dinámicamente -->
+<nav id="sidebar-nav">
+    <a href="dashboard.html" id="nav-dashboard">🏠 Inicio</a>
+    <a href="estudiantes.html" id="nav-estudiantes">👨‍🎓 Estudiantes</a>
+    <a href="cursos.html" id="nav-cursos">📚 Cursos</a> <!-- NUEVO -->
+    <a href="inscripciones.html" id="nav-inscripciones">📝 Inscripciones</a>
+    <a href="pagos.html" id="nav-pagos">💰 Pagos</a>
+    <a href="asistencia.html" id="nav-asistencia">✅ Asistencia</a>
+    <a href="historial-asistencia.html" id="nav-historial-asistencia">📅 Historial</a>
+    <a href="notas.html" id="nav-notas">📝 Notas</a>
+    <a href="morosos.html" id="nav-morosos">⚠️ Morosos</a>
+    <a href="reportes.html" id="nav-reportes">📊 Reportes</a>
+    <a href="usuarios.html" id="nav-usuarios">👥 Usuarios</a>
+    <a href="configuracion.html" id="nav-configuracion">⚙️ Configuración</a>
+    <br>
+    <button onclick="logout()" class="btn-logout">Cerrar Sesión</button>
+</nav>
+        </aside>
+
+        <!-- Contenido -->
+        <main class="content">
+            <h1>Configuración del Sistema</h1>
+
+            <section class="card">
+                <h3>Datos de la Institución</h3>
+                <div class="grid-form" style="max-width: 500px;">
+                    <div id="preview-container" style="margin-top: 10px;">
+    <img id="img-preview" src="" alt="Vista previa" style="max-width: 150px; display: none; border: 1px solid #ccc; padding: 5px;">
+</div>
+                    <label>Nombre de la Institución:</label>
+                    <input type="text" id="conf-nombre" placeholder="Ej: Academia Tecnológica">
+                    
+                    <label>Slogan o Lema:</label>
+                    <input type="text" id="conf-slogan" placeholder="Ej: Educando para el futuro">
+                    
+                    <label>Teléfono de Contacto:</label>
+                    <input type="text" id="conf-telefono" placeholder="Ej: +58 412 0000000">
+                     <label>Logo de la Institución:</label>
+                     <input type="file" id="conf-logo" accept="image/*" onchange="previsualizarLogo(event)">
+                    <button class="btn-save" onclick="guardarConfiguracion()">💾 Guardar Cambios</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/db.js"></script>
+    <script src="../js/modules/configuracion.js"></script>
+    <script src="../js/auth.js"></script>
+</body>
+</html>

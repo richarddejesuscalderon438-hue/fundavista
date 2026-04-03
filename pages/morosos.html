@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../css/styles.css">
+    <title>Estudiantes Morosos - Fundavista</title>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+    <h2 id="nombre-inst-sidebar">FUNDAVISTA</h2> 
+<nav id="sidebar-nav">
+    <a href="dashboard.html" id="nav-dashboard">🏠 Inicio</a>
+    <a href="estudiantes.html" id="nav-estudiantes">👨‍🎓 Estudiantes</a>
+    <a href="cursos.html" id="nav-cursos">📚 Cursos</a> <!-- NUEVO -->
+    <a href="inscripciones.html" id="nav-inscripciones">📝 Inscripciones</a>
+    <a href="pagos.html" id="nav-pagos">💰 Pagos</a>
+    <a href="asistencia.html" id="nav-asistencia">✅ Asistencia</a>
+    <a href="historial-asistencia.html" id="nav-historial-asistencia">📅 Historial</a>
+    <a href="notas.html" id="nav-notas">📝 Notas</a>
+    <a href="morosos.html" id="nav-morosos">⚠️ Morosos</a>
+    <a href="reportes.html" id="nav-reportes">📊 Reportes</a>
+    <a href="usuarios.html" id="nav-usuarios">👥 Usuarios</a>
+    <a href="configuracion.html" id="nav-configuracion">⚙️ Configuración</a>
+    <br>
+    <button onclick="logout()" class="btn-logout">Cerrar Sesión</button>
+</nav>
+        </aside>
+
+        <!-- Contenido -->
+        <main class="content">
+            <header>
+                <h1>Estudiantes Morosos</h1>
+                <p id="mes-actual-texto"></p>
+            </header>
+
+            <section class="card" style="border-left: 5px solid #e74c3c; padding: 15px; margin-bottom: 20px;">
+                <p><strong>Nota:</strong> Esta lista muestra a los estudiantes que <strong>no tienen ningún pago registrado</strong> en el mes actual.</p>
+            </section>
+
+            <table class="tabla-profesional">
+                <thead>
+                    <tr>
+                        <th>Nombre del Estudiante</th>
+                        <th>Cédula/ID</th>
+                        <th>Curso</th>
+                        <th>Estado de Pago</th>
+                    </tr>
+                </thead>
+                <tbody id="lista-morosos">
+                    <!-- Se llena automáticamente con JS -->
+                </tbody>
+            </table>
+        </main>
+    </div>
+
+    <script src="../js/db.js"></script>
+    <script src="../js/modules/morosos.js"></script>
+    <!-- AGREGAR ESTO EN TODOS LOS HTML DE PAGES/ -->
+<script src="../js/auth.js"></script>
+</body>
+</html>

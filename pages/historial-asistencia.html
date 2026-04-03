@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../css/styles.css">
+    <title>Historial de Asistencia - Fundavista</title>
+</head>
+<body>
+    <div class="container">
+        <!-- SIDEBAR CORREGIDO -->
+        <aside class="sidebar">
+            <h2 id="nombre-inst-sidebar">FUNDAVISTA</h2>
+        <nav id="sidebar-nav">
+    <a href="dashboard.html" id="nav-dashboard">🏠 Inicio</a>
+    <a href="estudiantes.html" id="nav-estudiantes">👨‍🎓 Estudiantes</a>
+    <a href="cursos.html" id="nav-cursos">📚 Cursos</a> <!-- NUEVO -->
+    <a href="inscripciones.html" id="nav-inscripciones">📝 Inscripciones</a>
+    <a href="pagos.html" id="nav-pagos">💰 Pagos</a>
+    <a href="asistencia.html" id="nav-asistencia">✅ Asistencia</a>
+    <a href="historial-asistencia.html" id="nav-historial-asistencia">📅 Historial</a>
+    <a href="notas.html" id="nav-notas">📝 Notas</a>
+    <a href="morosos.html" id="nav-morosos">⚠️ Morosos</a>
+    <a href="reportes.html" id="nav-reportes">📊 Reportes</a>
+    <a href="usuarios.html" id="nav-usuarios">👥 Usuarios</a>
+    <a href="configuracion.html" id="nav-configuracion">⚙️ Configuración</a>
+    <br>
+    <button onclick="logout()" class="btn-logout">Cerrar Sesión</button>
+</nav>
+        </aside>
+
+        <main class="content">
+            <h1>Consulta de Asistencia por Fecha</h1>
+
+            <section class="card" style="padding: 20px; margin-bottom: 20px;">
+                <h3 style="text-align: center; color: #7f8c8d; font-size: 0.8rem; text-transform: uppercase;">Selecciona una Fecha</h3>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <input type="date" id="fecha-consulta" style="padding: 10px; flex-grow: 1; border: 1px solid #ddd; border-radius: 5px;">
+                    <button class="btn-save" onclick="consultarAsistencia()" style="padding: 10px 20px; display: flex; align-items: center; gap: 5px;">
+                        <span>🔎</span> Consultar
+                    </button>
+                </div>
+            </section>
+
+            <section class="card">
+                <table class="tabla-profesional">
+                    <thead>
+                        <tr>
+                            <th>Estudiante</th>
+                            <th>Estado de Asistencia</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-historial-asistencia">
+                        <tr>
+                            <td colspan="2" style="text-align: center; color: #999; padding: 20px;">
+                                Selecciona una fecha y presiona el botón Consultar para ver quién asistió.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <!-- ORDEN DE SCRIPTS: PRIMERO DB, LUEGO LÓGICA, AL FINAL AUTH -->
+    <script src="../js/db.js"></script>
+    <script src="../js/modules/historial-asistencia.js"></script>
+    <script src="../js/auth.js"></script>
+</body>
+</html>

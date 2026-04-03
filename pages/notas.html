@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../css/styles.css">
+    <title>Calificaciones - Fundavista</title>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Corregido -->
+        <aside class="sidebar">
+            <h2 id="nombre-inst-sidebar">FUNDAVISTA</h2>
+ <nav id="sidebar-nav">
+    <a href="dashboard.html" id="nav-dashboard">🏠 Inicio</a>
+    <a href="estudiantes.html" id="nav-estudiantes">👨‍🎓 Estudiantes</a>
+    <a href="cursos.html" id="nav-cursos">📚 Cursos</a> <!-- NUEVO -->
+    <a href="inscripciones.html" id="nav-inscripciones">📝 Inscripciones</a>
+    <a href="pagos.html" id="nav-pagos">💰 Pagos</a>
+    <a href="asistencia.html" id="nav-asistencia">✅ Asistencia</a>
+    <a href="historial-asistencia.html" id="nav-historial-asistencia">📅 Historial</a>
+    <a href="notas.html" id="nav-notas">📝 Notas</a>
+    <a href="morosos.html" id="nav-morosos">⚠️ Morosos</a>
+    <a href="reportes.html" id="nav-reportes">📊 Reportes</a>
+    <a href="usuarios.html" id="nav-usuarios">👥 Usuarios</a>
+    <a href="configuracion.html" id="nav-configuracion">⚙️ Configuración</a>
+    <br>
+    <button onclick="logout()" class="btn-logout">Cerrar Sesión</button>
+</nav>
+        </aside>
+
+        <main class="content">
+            <h1>Registro de Calificaciones</h1>
+
+            <!-- Formulario alineado -->
+            <section class="card" style="padding: 20px; margin-bottom: 20px;">
+                <h3>Nueva Evaluación</h3>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <input type="text" id="nombre-evaluacion" placeholder="Ej: Examen Final" style="flex-grow: 1; padding: 10px;">
+                    <button class="btn-save" onclick="cargarEstudiantesNotas()" style="padding: 10px 20px;">Cargar Estudiantes</button>
+                </div>
+            </section>
+
+            <section class="card">
+                <table class="tabla-profesional">
+                    <thead>
+                        <tr>
+                            <th>Estudiante</th>
+                            <th style="width: 150px;">Calificación (0-100)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-notas-tabla">
+                        <tr>
+                            <td colspan="2" style="text-align: center; color: #999;">Ingresa el nombre de la evaluación y haz clic en "Cargar Estudiantes"</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div style="margin-top: 20px; text-align: right;">
+                    <button id="btn-guardar-notas" class="btn-save" style="display:none; background-color: #27ae60;" onclick="guardarNotas()">💾 Guardar Calificaciones</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- EL ORDEN DE ESTOS SCRIPTS ES VITAL -->
+    <script src="../js/db.js"></script>
+    <script src="../js/modules/notas.js"></script>
+    <script src="../js/auth.js"></script>
+</body>
+</html>

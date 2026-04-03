@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../css/styles.css">
+    <title>Pagos - Fundavista</title>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+    <h2 id="nombre-inst-sidebar">FUNDAVISTA</h2> 
+<nav id="sidebar-nav">
+    <a href="dashboard.html" id="nav-dashboard">🏠 Inicio</a>
+    <a href="estudiantes.html" id="nav-estudiantes">👨‍🎓 Estudiantes</a>
+    <a href="cursos.html" id="nav-cursos">📚 Cursos</a> <!-- NUEVO -->
+    <a href="inscripciones.html" id="nav-inscripciones">📝 Inscripciones</a>
+    <a href="pagos.html" id="nav-pagos">💰 Pagos</a>
+    <a href="asistencia.html" id="nav-asistencia">✅ Asistencia</a>
+    <a href="historial-asistencia.html" id="nav-historial-asistencia">📅 Historial</a>
+    <a href="notas.html" id="nav-notas">📝 Notas</a>
+    <a href="morosos.html" id="nav-morosos">⚠️ Morosos</a>
+    <a href="reportes.html" id="nav-reportes">📊 Reportes</a>
+    <a href="usuarios.html" id="nav-usuarios">👥 Usuarios</a>
+    <a href="configuracion.html" id="nav-configuracion">⚙️ Configuración</a>
+    <br>
+    <button onclick="logout()" class="btn-logout">Cerrar Sesión</button>
+</nav>
+        </aside>
+
+        <!-- Contenido -->
+        <main class="content">
+            <h1>Registro de Pagos</h1>
+
+            <section class="form-container card">
+                <h3>Nuevo Pago</h3>
+                <div class="grid-form">
+                    <select id="select-estudiante">
+                        <option value="">Cargando estudiantes...</option>
+                    </select>
+                    
+                    <input type="number" id="monto" placeholder="Monto ($)">
+                    
+                    <select id="concepto">
+                        <option value="Inscripción">Inscripción</option>
+                        <option value="Mensualidad">Mensualidad</option>
+                        <option value="Certificado">Certificado</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                    
+                    <button class="btn-save" onclick="registrarPago()">Registrar Pago</button>
+                </div>
+            </section>
+
+            <section class="history-container">
+                <h3>Historial de Pagos Recientes</h3>
+                <table class="tabla-profesional">
+                    <thead>
+    <tr>
+        <th>Fecha</th>
+        <th>Estudiante</th>
+        <th>Concepto</th>
+        <th>Monto</th>
+        <th>Acciones</th> <!-- AGREGAR ESTA COLUMNA -->
+    </tr>
+</thead>
+                    <tbody id="lista-pagos">
+                        <!-- Se llena con JS -->
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/db.js"></script>
+    <script src="../js/modules/pagos.js"></script>
+    <!-- AGREGAR ESTO EN TODOS LOS HTML DE PAGES/ -->
+<script src="../js/auth.js"></script>
+</body>
+</html>

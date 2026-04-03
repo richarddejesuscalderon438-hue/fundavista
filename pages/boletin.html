@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Boletín de Calificaciones - Fundavista</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; padding: 40px; background-color: #f9f9f9; }
+        .boletin-card { background: white; padding: 50px; border: 1px solid #ddd; max-width: 800px; margin: auto; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .header { text-align: center; border-bottom: 3px solid #2c3e50; padding-bottom: 20px; margin-bottom: 30px; }
+        .info-estudiante { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 30px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #2c3e50; color: white; }
+        .promedio-final { margin-top: 30px; text-align: right; font-size: 1.5rem; font-weight: bold; color: #2c3e50; }
+        .footer { margin-top: 80px; display: flex; justify-content: space-around; }
+        .firma { border-top: 1px solid #000; width: 200px; text-align: center; padding-top: 10px; }
+        @media print { .no-print { display: none; } body { padding: 0; background: white; } .boletin-card { box-shadow: none; border: none; } }
+    </style>
+</head>
+<body>
+
+    <div class="no-print" style="text-align:center; margin-bottom: 20px;">
+        <button onclick="window.print()" style="padding: 10px 20px; cursor:pointer; background:#27ae60; color:white; border:none; border-radius:5px;">🖨️ IMPRIMIR BOLETÍN</button>
+    </div>
+
+    <div class="boletin-card">
+        <div class="header">
+            <h1 id="nombre-inst">NOMBRE INSTITUCIÓN</h1>
+            <h3>BOLETÍN ACADÉMICO INFORMATIVO</h3>
+        </div>
+
+        <div class="info-estudiante">
+            <div>
+                <p><strong>Estudiante:</strong> <span id="nom-est">---</span></p>
+                <p><strong>Curso:</strong> <span id="cur-est">---</span></p>
+            </div>
+            <div style="text-align: right;">
+                <p><strong>Fecha:</strong> <span id="fecha-hoy">--/--/--</span></p>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Evaluación / Actividad</th>
+                    <th>Fecha</th>
+                    <th>Calificación</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-notas">
+                <!-- Notas dinámicas -->
+            </tbody>
+        </table>
+
+        <div class="promedio-final">
+            PROMEDIO GENERAL: <span id="promedio-total">0</span>
+        </div>
+
+        <div class="footer">
+            <div class="firma">Firma del Director</div>
+            <div class="firma">Sello de la Institución</div>
+        </div>
+    </div>
+
+    <script src="../js/db.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const estId = urlParams.get('id');
+            const config = DB.get('config');
+            const estudiantes = DB.get('estudiantes');
+            const todasNotas = DB.get('notas');
+
+            const estudiante = estudiantes.find(e => e.id == estId);
+            if (!estudiante) return alert("Estudiante no encontrado");
+
+            // Llenar datos básicos
+            document.getElementById('nombre-inst').innerText = config.nombre || "FUNDAVISTA";
+            document.getElementById('nom-est').innerText = estudiante.nombre;
+            document.getElementById('cur-est').innerText = estudiante.curso;
+            document.getElementById('fecha-hoy').innerText = new Date().toLocaleDateString();
+
+            const tabla = document.getElementById('tabla-notas');
+            let suma = 0;
+            let totalExamenes = 0;
+
+            todasNotas.forEach(examen => {
+                const notaObj = examen.detalles.find(d => d.estudianteId == estId);
+                if (notaObj) {
+                    suma += parseFloat(notaObj.nota);
+                    totalExamenes++;
+                    tabla.innerHTML += `
+                        <tr>
+                            <td>${examen.evaluacion}</td>
+                            <td>${examen.fecha}</td>
+                            <td><strong>${notaObj.nota}</strong></td>
+                        </tr>
+                    `;
+                }
+            });
+
+            const promedio = totalExamenes > 0 ? (suma / totalExamenes).toFixed(2) : 0;
+            document.getElementById('promedio-total').innerText = promedio;
+        });
+    </script>
+</body>
+</html>
