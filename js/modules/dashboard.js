@@ -1,19 +1,23 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const estudiantes = DB.get('estudiantes') || [];
-    const pagos = DB.get('pagos') || [];
-    const inscripciones = DB.get('inscripciones') || [];
+// js/modules/dashboard.js
+import { DB } from '../db.js';
 
+document.addEventListener('DOMContentLoaded', async () => {
     const fechaHoy = new Date();
     const mesHoy = fechaHoy.getMonth();
     const anioHoy = fechaHoy.getFullYear();
 
-    // 1. Llenar Tarjetas Superiores
+    // 1. Traer datos de la nube
+    const estudiantes = await DB.get('estudiantes');
+    const pagos = await DB.get('pagos');
+    const inscripciones = await DB.get('cursos_grupos');
+
+    // 2. Llenar Tarjetas
     document.getElementById('total-est').innerText = estudiantes.length;
     document.getElementById('total-inscripciones').innerText = inscripciones.length;
     
     const ingresosMes = pagos.reduce((total, p) => {
         const f = new Date(p.fecha);
-        return (f.getMonth() === mesHoy && f.getFullYear() === anioHoy) ? total + p.monto : total;
+        return (f.getMonth() === mesHoy && f.getFullYear() === anioHoy) ? total + parseFloat(p.monto) : total;
     }, 0);
     document.getElementById('total-ingresos').innerText = `$${ingresosMes.toLocaleString()}`;
 
@@ -25,13 +29,10 @@ document.addEventListener('DOMContentLoaded', () => {
         return !tienePago;
     }).length;
     document.getElementById('total-morosos').innerText = morososCant;
-
     document.getElementById('fecha-actual').innerText = fechaHoy.toLocaleDateString();
 
-    // 2. CREACIÓN DEL GRÁFICO (Chart.js)
+    // 3. Generar Gráfica de los últimos 5 meses
     const ctx = document.getElementById('graficaIngresos').getContext('2d');
-    
-    // Agrupar ingresos por los últimos 5 meses
     const nombresMeses = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
     const labels = [];
     const datosIngresos = [];
@@ -39,10 +40,9 @@ document.addEventListener('DOMContentLoaded', () => {
     for (let i = 4; i >= 0; i--) {
         const m = new Date(fechaHoy.getFullYear(), fechaHoy.getMonth() - i, 1);
         labels.push(nombresMeses[m.getMonth()]);
-        
         const sumaMes = pagos.reduce((total, p) => {
             const fp = new Date(p.fecha);
-            return (fp.getMonth() === m.getMonth() && fp.getFullYear() === m.getFullYear()) ? total + p.monto : total;
+            return (fp.getMonth() === m.getMonth() && fp.getFullYear() === m.getFullYear()) ? total + parseFloat(p.monto) : total;
         }, 0);
         datosIngresos.push(sumaMes);
     }
@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
         data: {
             labels: labels,
             datasets: [{
-                label: 'Ingresos Mensuales ($)',
+                label: 'Ingresos ($)',
                 data: datosIngresos,
                 borderColor: '#0ea5e9',
                 backgroundColor: 'rgba(14, 165, 233, 0.1)',
@@ -61,14 +61,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 tension: 0.4
             }]
         },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
-            scales: {
-                y: { beginAtZero: true, grid: { color: '#f1f5f9' } },
-                x: { grid: { display: false } }
-            }
-        }
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
     });
 });

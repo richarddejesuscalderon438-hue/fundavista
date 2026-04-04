@@ -1,58 +1,49 @@
 // js/modules/morosos.js
+import { DB } from '../db.js';
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
     const nombresMeses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
     const fechaHoy = new Date();
-    
-    // Mostramos el mes actual según el sistema (en tu caso dirá Abril 2026)
-    const tituloMes = document.getElementById('mes-actual-texto');
-    if(tituloMes) {
-        tituloMes.innerText = `Listado de Morosos: ${nombresMeses[fechaHoy.getMonth()]} ${fechaHoy.getFullYear()}`;
-    }
-    
-    generarListaMorosos();
+    document.getElementById('mes-actual-texto').innerText = `Morosos de: ${nombresMeses[fechaHoy.getMonth()]} ${fechaHoy.getFullYear()}`;
+    await generarListaMorosos();
 });
 
-function generarListaMorosos() {
-    const estudiantes = DB.get('estudiantes') || [];
-    const pagos = DB.get('pagos') || [];
-    const inscripciones = DB.get('inscripciones') || [];
+async function generarListaMorosos() {
+    const estudiantes = await DB.get('estudiantes');
+    const pagos = await DB.get('pagos');
+    const inscripciones = await DB.get('inscripciones');
     const tabla = document.getElementById('lista-morosos');
     
     if(!tabla) return;
-    tabla.innerHTML = "";
+    tabla.innerHTML = "<tr><td colspan='4' style='text-align:center;'>Analizando deudas en la nube...</td></tr>";
 
     const fechaHoy = new Date();
     const mesHoy = fechaHoy.getMonth();
     const anioHoy = fechaHoy.getFullYear();
 
-    // Filtramos estudiantes que NO tienen pago este mes
     const morosos = estudiantes.filter(est => {
-        const tienePagoEsteMes = pagos.some(p => {
+        const tienePago = pagos.some(p => {
             const fp = new Date(p.fecha);
-            return p.estudianteId.toString() === est.id.toString() && 
-                   fp.getMonth() === mesHoy && 
-                   fp.getFullYear() === anioHoy;
+            return p.estudianteId.toString() === est.id.toString() && fp.getMonth() === mesHoy && fp.getFullYear() === anioHoy;
         });
-        return !tienePagoEsteMes;
+        return !tienePago;
     });
 
+    tabla.innerHTML = "";
     if (morosos.length === 0) {
-        tabla.innerHTML = "<tr><td colspan='4' style='text-align:center; padding:20px;'>✅ Todos los estudiantes están al día este mes.</td></tr>";
+        tabla.innerHTML = "<tr><td colspan='4' style='text-align:center;'>✅ Todos están al día este mes.</td></tr>";
         return;
     }
 
     morosos.forEach(m => {
-        // Buscamos el nombre del curso en las inscripciones para que no salga vacío
-        const inscripcion = inscripciones.find(ins => ins.estudianteId.toString() === m.id.toString());
-        const nombreCurso = inscripcion ? inscripcion.nombreCurso : "Sin Inscripción";
-
+        const ins = inscripciones.find(i => i.estudianteId.toString() === m.id.toString());
+        const curso = ins ? ins.nombreCurso : "Sin inscripción";
         tabla.innerHTML += `
             <tr>
                 <td>${m.nombre}</td>
                 <td>${m.cedula}</td>
-                <td>${nombreCurso}</td>
-                <td><span style="color:red; font-weight:bold;">⚠️ Pendiente de Pago</span></td>
+                <td>${curso}</td>
+                <td><span style="color:#ef4444; font-weight:bold;">⚠️ Pendiente</span></td>
             </tr>`;
     });
 }
