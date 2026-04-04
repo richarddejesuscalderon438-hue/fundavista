@@ -69,3 +69,20 @@ export const DB = {
         console.log("Conectado a Firebase: Usuario inicial creado.");
     }
 })();
+// Función para aplicar la identidad visual en todas las páginas (Cloud)
+(async function aplicarIdentidadGlobal() {
+    // Esperamos un segundo para que la página cargue los elementos
+    document.addEventListener('DOMContentLoaded', async () => {
+        const configData = await DB.get('config');
+        const config = configData.find(c => c.id === "global");
+        
+        if (config) {
+            // Actualizar nombre en el sidebar
+            const titulo = document.getElementById('nombre-inst-sidebar');
+            if (titulo) titulo.innerText = config.nombre;
+
+            // Actualizar título de la pestaña
+            document.title = `${config.nombre} - Sistema de Gestión`;
+        }
+    });
+})();

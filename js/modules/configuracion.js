@@ -1,60 +1,52 @@
-let logoBase64 = ""; // Variable para guardar la imagen temporalmente
+// js/modules/configuracion.js
+import { DB } from '../db.js';
 
-document.addEventListener('DOMContentLoaded', () => {
-    cargarConfiguracionActual();
+let logoBase64 = "";
+
+document.addEventListener('DOMContentLoaded', async () => {
+    await cargarConfiguracionActual();
 });
 
-// Función para ver la imagen antes de guardar
-function previsualizarLogo(event) {
+window.previsualizarLogo = function(event) {
     const file = event.target.files[0];
     const reader = new FileReader();
-
-    reader.onload = function() {
-        logoBase64 = reader.result; // Aquí está la imagen convertida en texto
-        const preview = document.getElementById('img-preview');
-        preview.src = logoBase64;
-        preview.style.display = "block";
+    reader.onload = () => {
+        logoBase64 = reader.result;
+        document.getElementById('img-preview').src = logoBase64;
+        document.getElementById('img-preview').style.display = "block";
     };
-
-    if (file) {
-        reader.readAsDataURL(file);
-    }
+    if (file) reader.readAsDataURL(file);
 }
 
-function guardarConfiguracion() {
+window.guardarConfiguracion = async function() {
     const nombre = document.getElementById('conf-nombre').value;
     const slogan = document.getElementById('conf-slogan').value;
     const telefono = document.getElementById('conf-telefono').value;
 
-    if (!nombre) return alert("El nombre es obligatorio");
-
-    // Traemos la config vieja para no borrar el logo si no se subió uno nuevo
-    const configVieja = DB.get('config');
+    if (!nombre) return alert("Nombre obligatorio");
 
     const config = {
-        nombre: nombre,
-        slogan: slogan,
-        telefono: telefono,
-        logo: logoBase64 || (configVieja && configVieja.logo) || "" // Si no hay nuevo logo, deja el viejo
+        id: "global", // ID fijo para que siempre sea el mismo documento
+        nombre, slogan, telefono,
+        logo: logoBase64 || document.getElementById('img-preview').src || ""
     };
 
-    DB.save('config', config);
-    alert("✅ Configuración y Logo guardados con éxito.");
+    await DB.save('config', config);
+    alert("✅ Configuración global actualizada");
     location.reload();
 }
 
-function cargarConfiguracionActual() {
-    const config = DB.get('config');
+async function cargarConfiguracionActual() {
+    const configData = await DB.get('config');
+    const config = configData.find(c => c.id === "global");
     
-    if (config && !Array.isArray(config)) {
+    if (config) {
         document.getElementById('conf-nombre').value = config.nombre || "";
         document.getElementById('conf-slogan').value = config.slogan || "";
         document.getElementById('conf-telefono').value = config.telefono || "";
-        
         if (config.logo) {
-            const preview = document.getElementById('img-preview');
-            preview.src = config.logo;
-            preview.style.display = "block";
+            document.getElementById('img-preview').src = config.logo;
+            document.getElementById('img-preview').style.display = "block";
         }
     }
 }
