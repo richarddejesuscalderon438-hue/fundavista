@@ -2,36 +2,36 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Comprobante de Pago - Fundavista</title>
+    <title>Comprobante de Pago - Fundavista Cloud</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        :root { --primary: #2c3e50; --secondary: #34495e; --accent: #3498db; --success: #27ae60; }
-        body { font-family: 'Inter', sans-serif; background-color: #f4f7f6; padding: 20px; margin: 0; }
-        .invoice-card { background: #fff; max-width: 700px; margin: auto; padding: 40px; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); position: relative; border-top: 10px solid var(--primary); }
+        :root { --primary: #0f172a; --secondary: #334155; --accent: #0ea5e9; --success: #10b981; }
+        body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; padding: 20px; margin: 0; }
+        .invoice-card { background: #fff; max-width: 700px; margin: auto; padding: 40px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); position: relative; border-top: 10px solid var(--primary); }
         .stamp { position: absolute; top: 150px; right: 50px; border: 5px solid var(--success); color: var(--success); padding: 10px 20px; font-size: 2.5rem; font-weight: bold; text-transform: uppercase; transform: rotate(-20deg); opacity: 0.1; border-radius: 10px; }
-        .header { display: flex; justify-content: space-between; margin-bottom: 40px; border-bottom: 2px solid #eee; padding-bottom: 20px; }
+        .header { display: flex; justify-content: space-between; margin-bottom: 40px; border-bottom: 2px solid #f1f5f9; padding-bottom: 20px; }
         .inst-info h1 { margin: 0; color: var(--primary); font-size: 1.6rem; }
-        .inst-info p { margin: 3px 0; color: #7f8c8d; font-size: 0.85rem; }
-        .logo-img { max-width: 100px; max-height: 80px; margin-bottom: 10px; display: block; }
+        .inst-info p { margin: 3px 0; color: #64748b; font-size: 0.85rem; }
+        .logo-img { max-width: 100px; max-height: 80px; margin-bottom: 10px; display: block; border-radius: 8px; }
         .invoice-details { text-align: right; }
         .invoice-details h2 { margin: 0; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; }
         .client-section { margin-bottom: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-        .info-box h4 { margin: 0 0 5px 0; color: var(--secondary); text-transform: uppercase; font-size: 0.75rem; }
-        .info-box p { margin: 0; font-size: 1rem; color: #333; font-weight: bold; }
+        .info-box h4 { margin: 0 0 5px 0; color: #94a3b8; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px; }
+        .info-box p { margin: 0; font-size: 1rem; color: var(--primary); font-weight: 700; }
         .items-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        .items-table th { background: #f8f9fa; color: var(--secondary); text-align: left; padding: 12px; border-bottom: 2px solid #dee2e6; }
-        .items-table td { padding: 12px; border-bottom: 1px solid #eee; }
-        .total-row { text-align: right; font-size: 1.3rem; padding: 15px; font-weight: bold; background: var(--primary); color: white; margin-top: 20px; border-radius: 4px; }
+        .items-table th { background: #f8fafc; color: #64748b; text-align: left; padding: 12px; font-size: 0.8rem; }
+        .items-table td { padding: 15px; border-bottom: 1px solid #f1f5f9; font-size: 0.95rem; }
+        .total-row { text-align: right; font-size: 1.4rem; padding: 20px; font-weight: bold; background: var(--primary); color: white; margin-top: 20px; border-radius: 8px; }
         .no-print { text-align: center; margin-bottom: 20px; }
-        .btn-print { background: var(--accent); color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; }
-        @media print { .no-print { display: none; } body { background: white; padding: 0; } .invoice-card { box-shadow: none; border: none; } }
+        .btn-print { background: var(--accent); color: white; border: none; padding: 12px 25px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        @media print { .no-print { display: none; } body { background: white; padding: 0; } .invoice-card { box-shadow: none; border: none; width: 100%; max-width: 100%; } }
     </style>
 </head>
 <body>
 
     <div class="no-print">
-        <button class="btn-print" onclick="window.print()">🖨️ IMPRIMIR RECIBO</button>
-        <button class="btn-print" style="background:#95a5a6;" onclick="window.close()">CERRAR</button>
+        <button class="btn-print" onclick="window.print()">🖨️ IMPRIMIR COMPROBANTE</button>
+        <button class="btn-print" style="background:#64748b; margin-left: 10px;" onclick="window.close()">CERRAR</button>
     </div>
 
     <div class="invoice-card">
@@ -40,9 +40,9 @@
         <div class="header">
             <div class="inst-info">
                 <img id="logo-recibo" class="logo-img" src="" style="display:none;">
-                <h1 id="nombre-inst">NOMBRE INSTITUCIÓN</h1>
-                <p id="slogan-inst">Lema de la Institución</p>
-                <p id="telefono-inst">Teléfono: --</p>
+                <h1 id="nombre-inst">CARGANDO...</h1>
+                <p id="slogan-inst">...</p>
+                <p id="telefono-inst">Tel: ...</p>
             </div>
             <div class="invoice-details">
                 <h2>Recibo</h2>
@@ -53,11 +53,11 @@
 
         <div class="client-section">
             <div class="info-box">
-                <h4>ESTUDIANTE</h4>
+                <h4>ESTUDIANTE / CLIENTE</h4>
                 <p id="nombre-est">---</p>
             </div>
             <div class="info-box">
-                <h4>CONCEPTO</h4>
+                <h4>CONCEPTO DE PAGO</h4>
                 <p id="concepto-pago">---</p>
             </div>
         </div>
@@ -65,14 +65,14 @@
         <table class="items-table">
             <thead>
                 <tr>
-                    <th>DESCRIPCIÓN DEL SERVICIO</th>
-                    <th style="text-align: right;">IMPORTE</th>
+                    <th>DESCRIPCIÓN DEL SERVICIO O ARANCEL</th>
+                    <th style="text-align: right;">IMPORTE TOTAL</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td id="detalles-pago">Pago por concepto administrativo</td>
-                    <td style="text-align: right;" id="monto-tabla">$0.00</td>
+                    <td id="detalles-pago">Procesando pago...</td>
+                    <td style="text-align: right; font-weight: 700;" id="monto-tabla">$0.00</td>
                 </tr>
             </tbody>
         </table>
@@ -80,54 +80,51 @@
         <div class="total-row">
             TOTAL RECIBIDO: <span id="total-pago">$0.00</span>
         </div>
+
+        <div style="margin-top: 40px; font-size: 0.75rem; color: #94a3b8; text-align: center;">
+            Este es un comprobante oficial generado por el sistema Fundavista Cloud.
+        </div>
     </div>
 
-    <!-- CARGA DE DATOS -->
-    <script src="../js/db.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            console.log("Iniciando carga de recibo...");
+    <!-- CARGA DE DATOS DESDE FIREBASE -->
+    <script type="module">
+        import { DB } from '../js/db.js';
 
-            // 1. Obtener ID del pago desde la URL
+        document.addEventListener('DOMContentLoaded', async () => {
             const urlParams = new URLSearchParams(window.location.search);
             const pagoId = urlParams.get('id');
-            console.log("ID solicitado:", pagoId);
 
-            // 2. Obtener datos de la base de datos local
-            const pagos = DB.get('pagos');
-            const config = DB.get('config');
-            console.log("Datos encontrados en DB:", { pagos, config });
+            // 1. Cargar Configuración de la Institución
+            const configData = await DB.get('config');
+            const config = configData.find(c => c.id === "global");
+            
+            if (config) {
+                document.getElementById('nombre-inst').innerText = config.nombre || "FUNDAVISTA";
+                document.getElementById('slogan-inst').innerText = config.slogan || "";
+                document.getElementById('telefono-inst').innerText = "Tel: " + (config.telefono || "");
+                if (config.logo) {
+                    const img = document.getElementById('logo-recibo');
+                    img.src = config.logo;
+                    img.style.display = "block";
+                }
+            }
 
-            // 3. Buscar el pago específico
-            const pago = pagos.find(p => p.id == pagoId);
+            // 2. Cargar Datos del Pago
+            const pagos = await DB.get('pagos');
+            const pago = pagos.find(p => p.id.toString() === pagoId.toString());
 
             if (pago) {
-                // LLENAR DATOS DEL PAGO
                 document.getElementById('nro-recibo').innerText = pago.id.toString().slice(-6);
                 document.getElementById('fecha-pago').innerText = new Date(pago.fecha).toLocaleDateString();
-                document.getElementById('nombre-est').innerText = pago.nombreEstudiante || pago.estudianteNombre;
+                document.getElementById('nombre-est').innerText = pago.estudianteNombre;
                 document.getElementById('concepto-pago').innerText = pago.concepto;
-                document.getElementById('detalles-pago').innerText = "Pago de " + pago.concepto;
+                document.getElementById('detalles-pago').innerText = "Pago recibido por concepto de " + pago.concepto;
                 
                 const montoFinal = `$${parseFloat(pago.monto).toLocaleString('en-US', {minimumFractionDigits: 2})}`;
                 document.getElementById('monto-tabla').innerText = montoFinal;
                 document.getElementById('total-pago').innerText = montoFinal;
             } else {
-                console.error("No se encontró el pago con ID:", pagoId);
-                alert("Error: No se encontró el registro del pago.");
-            }
-
-            // 4. LLENAR DATOS DE LA INSTITUCIÓN Y LOGO
-            if (config && !Array.isArray(config)) {
-                document.getElementById('nombre-inst').innerText = config.nombre || "FUNDAVISTA";
-                document.getElementById('slogan-inst').innerText = config.slogan || "";
-                document.getElementById('telefono-inst').innerText = "Tel: " + (config.telefono || "");
-                
-                if (config.logo) {
-                    const logoImg = document.getElementById('logo-recibo');
-                    logoImg.src = config.logo;
-                    logoImg.style.display = "block";
-                }
+                alert("Error: No se encontró el registro del pago en la nube.");
             }
         });
     </script>
