@@ -2,215 +2,136 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 :root {
-    --bg-main: #0f172a;       /* Azul muy oscuro */
-    --bg-sidebar: #1e293b;    /* Azul grisáceo */
-    --accent: #0ea5e9;        /* Celeste neón */
+    --bg-main: #0f172a;       
+    --bg-sidebar: #1e293b;    
+    --accent: #0ea5e9;        
     --accent-glow: rgba(14, 165, 233, 0.3);
-    --success: #10b981;       /* Esmeralda */
-    --danger: #ef4444;        /* Rojo coral */
-    --warning: #f59e0b;       /* Ámbar */
-    --text-bright: #f8fafc;   /* Blanco azulado */
-    --text-dim: #94a3b8;      /* Gris azulado */
+    --success: #10b981;       
+    --danger: #ef4444;        
+    --text-bright: #f8fafc;   
+    --text-dim: #94a3b8;      
     --glass: rgba(255, 255, 255, 0.03);
-    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.1);
 }
 
 body {
     margin: 0;
     font-family: 'Inter', sans-serif;
-    background: radial-gradient(circle at 50% 0%, #1e293b 0%, #0f172a 100%);
+    background: #0f172a; /* Fondo sólido oscuro para evitar parpadeos */
+    background-image: radial-gradient(circle at 50% 0%, #1e293b 0%, #0f172a 100%);
     color: var(--text-bright);
     min-height: 100vh;
     display: flex;
 }
 
-/* SIDEBAR FUTURISTA */
+/* SIDEBAR FIJO */
 .sidebar {
     width: 260px;
     background: var(--bg-sidebar);
     border-right: 1px solid var(--glass-border);
     padding: 30px 20px;
     height: 100vh;
-    position: fixed;
-    box-shadow: 10px 0 30px rgba(0,0,0,0.2);
-    z-index: 100;
+    position: fixed; /* Mantiene el menú quieto */
+    left: 0;
+    top: 0;
+    box-sizing: border-box;
 }
 
 .sidebar h2 {
     font-size: 1.4rem;
     font-weight: 800;
     color: var(--accent);
-    text-transform: uppercase;
-    letter-spacing: 2px;
     margin-bottom: 40px;
     text-align: center;
-    text-shadow: 0 0 15px var(--accent-glow);
 }
 
 .sidebar nav a {
-    display: flex;
-    align-items: center;
+    display: block;
     padding: 12px 18px;
     color: var(--text-dim);
     text-decoration: none;
     border-radius: 14px;
-    margin-bottom: 8px;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    font-weight: 500;
+    margin-bottom: 10px;
+    transition: 0.3s;
 }
 
 .sidebar nav a:hover, .sidebar nav a.active {
     background: rgba(14, 165, 233, 0.1);
     color: var(--accent);
-    transform: translateX(8px);
 }
 
-/* CONTENIDO */
+/* CONTENIDO PRINCIPAL - AQUÍ ESTABA EL ERROR */
 .content {
-    margin-left: 260px;
-    padding: 40px;
-    width: calc(100% - 260px);
+    margin-left: 260px; /* Empuja el contenido para que no lo tape el sidebar */
+    padding: 50px;
+    width: 100%;
+    box-sizing: border-box; /* Asegura que el padding no rompa el ancho */
 }
 
-h1 {
-    font-size: 2.2rem;
-    font-weight: 700;
-    margin-bottom: 30px;
-    letter-spacing: -1px;
-}
-
-/* TARJETAS (CARDS) DE CRISTAL */
+/* ALERTAS (COMO LA NOTA DE MOROSOS) */
 .card {
     background: var(--glass);
     backdrop-filter: blur(10px);
     border: 1px solid var(--glass-border);
-    border-radius: 24px;
+    border-radius: 20px;
     padding: 25px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-    transition: transform 0.3s ease;
+    margin-bottom: 30px; /* Espacio entre cuadros */
+    width: 100%;
 }
 
-.card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(14, 165, 233, 0.4);
-}
-
-/* TABLAS PROFESIONALES */
+/* TABLAS CORREGIDAS */
 .tabla-profesional {
     width: 100%;
-    border-collapse: separate;
-    border-spacing: 0 10px; /* Espaciado entre filas */
-    margin-top: 20px;
+    border-collapse: separate; 
+    border-spacing: 0 15px; /* Crea el espacio entre filas */
 }
 
 .tabla-profesional th {
-    padding: 15px 20px;
+    padding: 10px 20px;
     text-align: left;
     color: var(--text-dim);
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     text-transform: uppercase;
-    letter-spacing: 1px;
 }
 
 .tabla-profesional tbody tr {
-    background: rgba(255, 255, 255, 0.02);
-    transition: all 0.2s;
+    background: rgba(255, 255, 255, 0.03);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
 }
 
 .tabla-profesional td {
-    padding: 18px 20px;
+    padding: 20px;
     border-top: 1px solid var(--glass-border);
     border-bottom: 1px solid var(--glass-border);
 }
 
-/* Redondear esquinas de las filas */
+/* Redondeado de filas */
 .tabla-profesional td:first-child { border-left: 1px solid var(--glass-border); border-radius: 15px 0 0 15px; }
 .tabla-profesional td:last-child { border-right: 1px solid var(--glass-border); border-radius: 0 15px 15px 0; }
 
-.tabla-profesional tr:hover {
-    background: rgba(255, 255, 255, 0.05);
-    transform: scale(1.01);
+/* INPUTS Y BOTONES */
+.grid-form {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap; /* Evita que se amontonen los inputs */
+    margin-bottom: 20px;
 }
 
-/* BOTONES PREMIUM */
-.btn-save, .btn-primary {
-    background: linear-gradient(135deg, var(--accent) 0%, #0284c7 100%);
+input, select {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--glass-border);
+    color: white;
+    padding: 12px;
+    border-radius: 10px;
+    min-width: 200px;
+}
+
+.btn-save {
+    background: var(--accent);
     color: white;
     padding: 12px 25px;
     border-radius: 12px;
     border: none;
     font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 10px 20px var(--accent-glow);
-    transition: all 0.3s ease;
 }
-
-.btn-save:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 15px 25px var(--accent-glow);
-    filter: brightness(1.1);
-}
-
-/* BOTONES DE ACCIÓN EN TABLA */
-button[onclick*="eliminar"] {
-    background: rgba(239, 68, 68, 0.1);
-    color: var(--danger);
-    border: 1px solid rgba(239, 68, 68, 0.2);
-    padding: 8px 12px;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-button[onclick*="eliminar"]:hover {
-    background: var(--danger);
-    color: white;
-}
-
-button[onclick*="verRecibo"], button[onclick*="verBoletin"] {
-    background: rgba(14, 165, 233, 0.1);
-    color: var(--accent);
-    border: 1px solid rgba(14, 165, 233, 0.2);
-    padding: 8px 12px;
-    border-radius: 10px;
-    cursor: pointer;
-    margin-right: 5px;
-}
-
-button[onclick*="verRecibo"]:hover {
-    background: var(--accent);
-    color: white;
-}
-
-/* INPUTS ESTILO TECH */
-input, select {
-    background: rgba(0, 0, 0, 0.2);
-    border: 1px solid var(--glass-border);
-    color: white;
-    padding: 12px 15px;
-    border-radius: 12px;
-    transition: 0.3s;
-}
-
-input:focus, select:focus {
-    outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 4px var(--accent-glow);
-}
-
-/* STATUS BADGES */
-.status {
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-}
-
-.status.activo { background: rgba(16, 185, 129, 0.1); color: var(--success); }
-
-/* SCROLLBAR MODERNO */
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: var(--bg-main); }
-::-webkit-scrollbar-thumb { background: var(--bg-sidebar); border-radius: 10px; }
-::-webkit-scrollbar-thumb:hover { background: var(--accent); }
