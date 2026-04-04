@@ -117,3 +117,24 @@ function generarReporteAcademico() {
 function verBoletin(id) {
     window.open(`boletin.html?id=${id}`, '_blank', 'width=800,height=900');
 }
+// Esta función convierte la tabla de reportes en un archivo Excel real
+function exportarExcel() {
+    // 1. Creamos el libro de Excel
+    const wb = XLSX.utils.book_new();
+    
+    // 2. Buscamos la tabla de finanzas en tu página de reportes
+    const tablaFinanzas = document.getElementById("tabla-reporte-financiero");
+    
+    if(!tablaFinanzas) {
+        return alert("No hay datos en la tabla para exportar.");
+    }
+
+    // 3. Convertimos esa tabla de HTML a una hoja de Excel
+    const ws = XLSX.utils.table_to_sheet(tablaFinanzas);
+    
+    // 4. Agregamos la hoja al libro y le ponemos nombre
+    XLSX.utils.book_append_sheet(wb, ws, "Finanzas Fundavista");
+    
+    // 5. Descargamos el archivo en tu PC
+    XLSX.writeFile(wb, "Reporte_Fundavista_Finanzas.xlsx");
+}

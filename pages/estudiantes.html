@@ -32,13 +32,16 @@
             <h1>Gestión de Estudiantes</h1>
             
             <!-- Formulario para agregar/editar -->
-            <section class="form-container">
-                <input type="hidden" id="estudiante-id"> <!-- Para saber si editamos -->
-                <input type="text" id="nombre" placeholder="Nombre Completo">
-                <input type="text" id="cedula" placeholder="Cédula/ID">
-                <input type="text" id="curso" placeholder="Curso/Carrera">
-                <button id="btn-guardar" onclick="guardarEstudiante()">Registrar Estudiante</button>
-            </section>
+            <section class="form-container card">
+    <div class="grid-form">
+        <input type="hidden" id="estudiante-id">
+        <input type="text" id="nombre" placeholder="Nombre Completo">
+        <input type="text" id="cedula" placeholder="Cédula/ID">
+        <input type="text" id="telefono" placeholder="WhatsApp (Ej: 18091234567)"> <!-- NUEVO -->
+        <input type="text" id="curso" placeholder="Curso/Carrera">
+        <button id="btn-guardar" class="btn-save" onclick="guardarEstudiante()">Registrar Estudiante</button>
+    </div>
+</section>
 
             <!-- Buscador -->
             <section class="search-bar">

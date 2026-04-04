@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <link rel="stylesheet" href="../css/styles.css">
     <title>Reportes - Fundavista</title>
+    <!-- Agrega esta línea antes de </head> -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 </head>
 <body>
     <div class="container">
@@ -33,6 +35,7 @@
             <header style="display: flex; justify-content: space-between; align-items: center;">
                 <h1>Reportes Generales</h1>
                 <button onclick="window.print()" class="btn-save" style="background:#2ecc71;">🖨️ Imprimir Reporte</button>
+                <button onclick="exportarExcel()" class="btn-save" style="background:#27ae60; margin-left: 10px;">📊 Descargar Excel</button>
             </header>
 
             <!-- Resumen Financiero -->

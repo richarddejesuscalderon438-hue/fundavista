@@ -37,9 +37,15 @@ function registrarPago() {
 
 function mostrarHistorialPagos() {
     const tabla = document.getElementById('lista-pagos');
-    const pagos = DB.get('pagos');
+    const pagos = DB.get('pagos') || [];
+    const estudiantes = DB.get('estudiantes') || [];
     tabla.innerHTML = "";
+
     pagos.slice().reverse().forEach(p => {
+        // Buscamos el teléfono del estudiante para el WhatsApp
+        const est = estudiantes.find(e => e.id.toString() === p.estudianteId.toString());
+        const tel = est ? est.telefono : "";
+
         tabla.innerHTML += `
             <tr>
                 <td>${new Date(p.fecha).toLocaleDateString()}</td>
@@ -47,11 +53,22 @@ function mostrarHistorialPagos() {
                 <td>${p.concepto}</td>
                 <td>$${p.monto.toLocaleString()}</td>
                 <td>
-                    <button onclick="verRecibo(${p.id})" style="background:#f39c12; color:white; border:none; padding:5px; border-radius:3px; cursor:pointer;">📄</button>
-                    <button onclick="eliminarPago(${p.id})" style="background:red; color:white; border:none; padding:5px; border-radius:3px; cursor:pointer;">🗑️ Borrar</button>
+                    <button onclick="verRecibo(${p.id})" title="Ver Recibo" style="background:#f39c12; color:white; border:none; padding:8px; border-radius:5px; cursor:pointer;">📄</button>
+                    <button onclick="enviarWhatsApp('${tel}', '${p.estudianteNombre}', '${p.monto}', '${p.concepto}')" title="Enviar WhatsApp" style="background:#25d366; color:white; border:none; padding:8px; border-radius:5px; cursor:pointer;">📲</button>
+                    <button onclick="eliminarPago(${p.id})" title="Eliminar" style="background:#e74c3c; color:white; border:none; padding:8px; border-radius:5px; cursor:pointer;">🗑️</button>
                 </td>
             </tr>`;
     });
+}
+
+function enviarWhatsApp(telefono, nombre, monto, concepto) {
+    if(!telefono) return alert("Este estudiante no tiene teléfono registrado");
+    
+    // Mensaje automático profesional
+    const mensaje = encodeURIComponent(`*FUNDAVISTA - Recibo de Pago*%0A%0AHola *${nombre}*, hemos recibido tu pago de *$${monto}* por concepto de *${concepto}*.%0A%0AGracias por tu puntualidad. ✅`);
+    
+    // Abrir WhatsApp
+    window.open(`https://wa.me/${telefono}?text=${mensaje}`, '_blank');
 }
 
 function eliminarPago(id) {

@@ -7,34 +7,26 @@ function guardarEstudiante() {
     const id = document.getElementById('estudiante-id').value;
     const nombre = document.getElementById('nombre').value;
     const cedula = document.getElementById('cedula').value;
+    const telefono = document.getElementById('telefono').value; // NUEVO
     const curso = document.getElementById('curso').value;
 
-    if (!nombre || !cedula || !curso) return alert("Completa todos los campos");
+    if (!nombre || !cedula || !telefono) return alert("Completa los datos básicos");
 
-    let estudiantes = DB.get('estudiantes');
+    let estudiantes = DB.get('estudiantes') || [];
 
     if (id) {
-        // Editar estudiante existente
         estudiantes = estudiantes.map(est => 
-            est.id == id ? { ...est, nombre, cedula, curso } : est
+            est.id == id ? { ...est, nombre, cedula, telefono, curso } : est
         );
     } else {
-        // Nuevo estudiante
-        const nuevoEstudiante = {
-            id: Date.now(), // Genera un ID único basado en el tiempo
-            nombre,
-            cedula,
-            curso,
-            fechaIngreso: new Date().toLocaleDateString(),
-            estado: 'Activo'
-        };
-        estudiantes.push(nuevoEstudiante);
+        estudiantes.push({ id: Date.now(), nombre, cedula, telefono, curso, estado: 'Activo' });
     }
 
     DB.save('estudiantes', estudiantes);
-    limpiarFormulario();
-    mostrarEstudiantes();
+    location.reload();
 }
+
+
 
 function mostrarEstudiantes(filtro = "") {
     const lista = document.getElementById('lista-estudiantes');
