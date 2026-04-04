@@ -1,28 +1,32 @@
-function cargarEstudiantesNotas() {
+// js/modules/notas.js
+import { DB } from '../db.js';
+
+window.cargarEstudiantesNotas = async function() {
     const evaluacion = document.getElementById('nombre-evaluacion').value;
     if (!evaluacion) return alert("Escribe el nombre de la evaluación");
 
     const sesion = JSON.parse(sessionStorage.getItem('sesion_activa'));
-    const todosEstudiantes = DB.get('estudiantes') || [];
-    const todasInscripciones = DB.get('inscripciones') || [];
+    const todosEstudiantes = await DB.get('estudiantes');
+    const todasInscripciones = await DB.get('inscripciones');
     const tabla = document.getElementById('lista-notas-tabla');
     
+    if(!tabla) return;
     tabla.innerHTML = "";
     let listaFinal = [];
 
-    if (sesion.rol === "Administrador") {
+    if (sesion.rol === "Propietario" || sesion.rol === "Administrador") {
         listaFinal = todosEstudiantes;
     } else {
-        const nombreProfeLogueado = sesion.nombre.trim().toLowerCase();
+        const nombreProfe = sesion.nombre.trim().toLowerCase();
         const idsMisEstudiantes = todasInscripciones
-            .filter(ins => ins.nombreProfesor && ins.nombreProfesor.trim().toLowerCase() === nombreProfeLogueado)
+            .filter(ins => ins.nombreProfesor && ins.nombreProfesor.trim().toLowerCase() === nombreProfe)
             .map(ins => ins.estudianteId.toString());
 
         listaFinal = todosEstudiantes.filter(est => idsMisEstudiantes.includes(est.id.toString()));
     }
 
     if (listaFinal.length === 0) {
-        tabla.innerHTML = "<tr><td colspan='2' style='text-align:center; padding:20px;'>No tienes alumnos asignados.</td></tr>";
+        tabla.innerHTML = "<tr><td colspan='2' style='text-align:center; padding:20px;'>Sin alumnos asignados.</td></tr>";
         return;
     }
 
@@ -30,19 +34,18 @@ function cargarEstudiantesNotas() {
         tabla.innerHTML += `
             <tr>
                 <td>${est.nombre}</td>
-                <td><input type="number" class="input-nota" data-id="${est.id}" style="width:60px"></td>
+                <td><input type="number" class="input-nota" data-id="${est.id}" placeholder="0" style="width:60px"></td>
             </tr>`;
     });
     document.getElementById('btn-guardar-notas').style.display = "block";
 }
 
-function guardarNotas() {
+window.guardarNotas = async function() {
     const evaluacion = document.getElementById('nombre-evaluacion').value;
     const inputs = document.querySelectorAll('.input-nota');
-    let todasNotas = DB.get('notas') || [];
-
+    
     const registroNotas = {
-        id: Date.now(),
+        id: Date.now().toString(),
         evaluacion: evaluacion,
         fecha: new Date().toLocaleDateString(),
         detalles: []
@@ -55,8 +58,7 @@ function guardarNotas() {
         });
     });
 
-    todasNotas.push(registroNotas);
-    DB.save('notas', todasNotas);
-    alert("✅ Calificaciones guardadas");
+    await DB.save('notas', registroNotas);
+    alert("✅ Notas guardadas en la nube");
     location.reload();
 }

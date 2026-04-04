@@ -1,31 +1,35 @@
+// js/modules/asistencia.js
+import { DB } from '../db.js';
+
 document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('fecha-asistencia').valueAsDate = new Date();
+    const fechaInput = document.getElementById('fecha-asistencia');
+    if(fechaInput) fechaInput.valueAsDate = new Date();
 });
 
-function generarListaAsistencia() {
+window.generarListaAsistencia = async function() {
     const sesion = JSON.parse(sessionStorage.getItem('sesion_activa'));
-    const todosEstudiantes = DB.get('estudiantes') || [];
-    const todasInscripciones = DB.get('inscripciones') || [];
+    const todosEstudiantes = await DB.get('estudiantes');
+    const todasInscripciones = await DB.get('inscripciones');
     const tabla = document.getElementById('lista-asistencia-tabla');
     
+    if(!tabla) return;
     tabla.innerHTML = "";
     let listaFinal = [];
 
-    if (sesion.rol === "Administrador") {
+    if (sesion.rol === "Propietario" || sesion.rol === "Administrador") {
         listaFinal = todosEstudiantes;
     } else {
-        // LÓGICA MAESTRA: Buscamos estudiantes que tengan inscrito el nombre de este profesor
-        const nombreProfeLogueado = sesion.nombre.trim().toLowerCase();
-        
+        // Filtrar solo alumnos del profesor logueado
+        const nombreProfe = sesion.nombre.trim().toLowerCase();
         const idsMisEstudiantes = todasInscripciones
-            .filter(ins => ins.nombreProfesor && ins.nombreProfesor.trim().toLowerCase() === nombreProfeLogueado)
+            .filter(ins => ins.nombreProfesor && ins.nombreProfesor.trim().toLowerCase() === nombreProfe)
             .map(ins => ins.estudianteId.toString());
 
         listaFinal = todosEstudiantes.filter(est => idsMisEstudiantes.includes(est.id.toString()));
     }
 
     if (listaFinal.length === 0) {
-        tabla.innerHTML = "<tr><td colspan='2' style='text-align:center; color:red; padding:20px;'>⚠️ No tienes alumnos inscritos en tus cursos.</td></tr>";
+        tabla.innerHTML = "<tr><td colspan='2' style='text-align:center; color:red; padding:20px;'>No tienes alumnos inscritos.</td></tr>";
         return;
     }
 
@@ -44,18 +48,21 @@ function generarListaAsistencia() {
     document.getElementById('btn-guardar-asistencia').style.display = "block";
 }
 
-function guardarAsistencia() {
+window.guardarAsistencia = async function() {
     const fecha = document.getElementById('fecha-asistencia').value;
     const selects = document.querySelectorAll('.select-asistencia');
-    let dbAsis = DB.get('asistencias') || [];
+    
+    // En la nube, guardamos cada día como un documento único usando la fecha como ID
+    const registro = {
+        id: fecha, // La fecha será el ID para que no se duplique el mismo día
+        fecha: fecha,
+        asistencias: []
+    };
 
-    const registro = { fecha, asistencias: [] };
     selects.forEach(s => {
         registro.asistencias.push({ estudianteId: s.getAttribute('data-id'), estado: s.value });
     });
 
-    dbAsis = dbAsis.filter(a => a.fecha !== fecha);
-    dbAsis.push(registro);
-    DB.save('asistencias', dbAsis);
-    alert("✅ Asistencia Guardada");
+    await DB.save('asistencias', registro);
+    alert("✅ Asistencia guardada en la nube");
 }
